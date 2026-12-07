@@ -1,6 +1,6 @@
 # Policy Assistant — live demo guide
 
-**17 scenes in reference order.** Allan needs an answer for a venue that quoted $95 per guest. Show how an administrator governs the assistant, how Exchange handles a confirmed external email, and how the SOC identifies the user, agent and tool.
+**21 scenes.** Scenes 1–17 follow Allan's workshop request through Policy Assistant, Exchange and the SOC. Scenes 18–21 follow a separate autonomous agent from its scheduled start through approval, a successful Graph read and early withdrawal.
 
 Open the [interactive presentation](./Policy-Assistant-Interactive-Demo.html) locally in Edge. **Guided** plays the dialogue and waits at each scene. **Step** advances one line at a time. **Autoplay** advances scenes automatically. Use **Jump to scene** to resume after showing a portal. **Presenter notes** contains the handoff for each scene. All stage activity is an illustration; the linked tenant records below are the evidence.
 
@@ -219,6 +219,60 @@ Reference scene 21 · Decision
 **Presenter script**
 
 > Allan knows when to seek approval for the $95 quote. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.
+
+## Autonomous extension — the morning Digest
+
+Use the admin profile in the [Azure portal](https://portal.azure.com/), [Entra](https://entra.microsoft.com/) and [My Access](https://myaccess.microsoft.com/). The 08:00 job requests access when needed. After approval, start a new run during the two-hour grant window to produce the digest.
+
+### Scene 18 — The morning Digest starts
+
+Azure Automation starts Policy-Digest-Agent daily at 08:00 Vietnam time.
+
+**Show** — Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily-0800-Vietnam. Open the first denied job in Jobs.
+
+**Presenter script**
+
+> Allan has finished his work. A different agent now reads organization metadata on a schedule. It asks for a token in its own name. The initial Graph read returned HTTP 403.
+
+### Scene 19 — The agent requests two hours
+
+Contoso-Agent-Graph-Read grants Organization.Read.All after approval.
+
+**Show** — Open Entra → Identity Governance → Entitlement management → Access packages → Contoso-Agent-Graph-Read → Requests. Show the requestor, target and two-hour duration. Compare the two request jobs in Azure.
+
+**Presenter script**
+
+> Digest asked for itself and stopped while approval was pending. A second run reported the same request ID, so the approver had one decision to make.
+
+### Scene 20 — Approve and read the digest
+
+ThangVu approves the request. A fresh run reads the organization name.
+
+**Show** — For a live run, open My Access → Approvals as ThangVu, review the request and approve it. Wait for the assignment to show Delivered. In Azure Automation, start the runbook again and open Job → Output. For replay, use the recorded successful job.
+
+**Presenter script**
+
+> The permission window starts when the assignment is delivered. During that window the agent can read the organization name. The output for this tenant is M365 Lab.
+
+### Scene 21 — Withdraw access before expiry
+
+The administrator can close the access window early.
+
+**Show** — In the package, open Assignments, select the test assignment for Policy-Digest-Agent and remove it. Wait for removal, then start the runbook with VerifyReadOnly set to true. Open the job exception and the removal request side by side.
+
+**Presenter script**
+
+> We still had time left on the grant. After removal, a fresh read returned HTTP 403. VerifyReadOnly keeps this final check from creating another request.
+
+#### Replay evidence, 7 December 2026 (UTC)
+
+| Record | Where to look | Result |
+|---|---|---|
+| Request starting 1925f0ea | Entra → Package → Requests | Digest requested access for itself. A second job returned the same pending request. |
+| Assignment starting c760073e | Entra → Package → Assignments | Approved for 16:27:58–18:27:58 UTC. |
+| Job starting 2e721434 | Automation → Jobs → Output | At 16:28:53 the organization read returned M365 Lab. |
+| Removal starting 97152c28 | Entra → Package → Requests | Fulfilled. Assignment expired early. |
+| Job starting 7b19c034 | Automation → Jobs → Exception | At 16:30:23 the fresh Graph read returned HTTP 403. |
 
 ## Investigation queries and tool-withdrawal evidence
 

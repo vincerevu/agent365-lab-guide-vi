@@ -375,7 +375,7 @@ body.nojs main, body.nojs footer, body.nojs header nav { visibility: hidden; }
 <footer class="ctl">
   <button type="button" class="btn" id="back"><span aria-hidden="true">◀</span> Back</button>
   <button type="button" class="btn" id="replay">Replay scene</button>
-  <div class="progress"><div class="track" aria-hidden="true"><div id="prog"></div></div><span id="pos">Scene 1 of 17</span></div>
+  <div class="progress"><div class="track" aria-hidden="true"><div id="prog"></div></div><span id="pos">Scene 1 of 21</span></div>
   <p class="fic">Lab replay · → next · ← back · N notes</p>
   <button type="button" class="btn primary" id="next">Next <span aria-hidden="true">▶</span></button>
 </footer>
@@ -5491,6 +5491,44 @@ three/build/three.module.js:
     ]
   }
 ];
+  CH.push({id: 'digest', label: 'Autonomous Digest', cls: 'c-start'});
+  var digestScenes = [
+  [
+    "The morning Digest starts",
+    "Azure Automation starts Policy-Digest-Agent daily at 08:00 Vietnam time.",
+    "Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily-0800-Vietnam. Open the first denied job in Jobs.",
+    "Allan has finished his work. A different agent now reads organization metadata on a schedule. It asks for a token in its own name. The initial Graph read returned HTTP 403."
+  ],
+  [
+    "The agent requests two hours",
+    "Contoso-Agent-Graph-Read grants Organization.Read.All after approval.",
+    "Open Entra → Identity Governance → Entitlement management → Access packages → Contoso-Agent-Graph-Read → Requests. Show the requestor, target and two-hour duration. Compare the two request jobs in Azure.",
+    "Digest asked for itself and stopped while approval was pending. A second run reported the same request ID, so the approver had one decision to make."
+  ],
+  [
+    "Approve and read the digest",
+    "ThangVu approves the request. A fresh run reads the organization name.",
+    "For a live run, open My Access → Approvals as ThangVu, review the request and approve it. Wait for the assignment to show Delivered. In Azure Automation, start the runbook again and open Job → Output. For replay, use the recorded successful job.",
+    "The permission window starts when the assignment is delivered. During that window the agent can read the organization name. The output for this tenant is M365 Lab."
+  ],
+  [
+    "Withdraw access before expiry",
+    "The administrator can close the access window early.",
+    "In the package, open Assignments, select the test assignment for Policy-Digest-Agent and remove it. Wait for removal, then start the runbook with VerifyReadOnly set to true. Open the job exception and the removal request side by side.",
+    "We still had time left on the grant. After removal, a fresh read returned HTTP 403. VerifyReadOnly keeps this final check from creating another request."
+  ]
+];
+  digestScenes.forEach(function (row, index) {
+    var number = 18 + index;
+    SCENES.push({
+      id: 'scene' + number, ch: 'digest', zone: 'gate', cam: SCENES[11].cam,
+      cast: [{id: 'admin', at: [0, 1], face: [0, 2]}],
+      title: row[0], tag: 'Autonomous Digest / ' + (index + 1) + ' of 4',
+      panel: '<p class="lead">' + esc(row[1]) + '</p><p>' + esc(row[2]) + '</p>',
+      notes: '<h3>Presenter script</h3><p>' + esc(row[3]) + '</p>',
+      b: [{say: 'admin', t: row[3]}]
+    });
+  });
   // ------------------------------------------------------------------ engine
   var doc = document, html = doc.documentElement;
   /** @type {Record<string, any>} */
