@@ -5495,8 +5495,8 @@ three/build/three.module.js:
   var digestScenes = [
   [
     "The morning Digest starts",
-    "Azure Automation starts Policy-Digest-Agent daily at 08:00 Vietnam time.",
-    "Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily-0800-Vietnam. Open the first denied job in Jobs.",
+    "The Daily Organization Report schedule starts Policy-Digest-Agent at 08:00 Vietnam time. The report inventories verified domains and user-license capacity.",
+    "Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily Organization Report. Open the first denied job in Jobs.",
     "Allan has finished his work. A different agent now reads organization metadata on a schedule. It asks for a token in its own name. The initial Graph read returned HTTP 403."
   ],
   [
@@ -5507,9 +5507,9 @@ three/build/three.module.js:
   ],
   [
     "Approve and read the digest",
-    "ThangVu approves the request. A fresh run reads the organization name.",
-    "For a live run, open My Access → Approvals as ThangVu, review the request and approve it. Wait for the assignment to show Delivered. In Azure Automation, start the runbook again and open Job → Output. For replay, use the recorded successful job.",
-    "The permission window starts when the assignment is delivered. During that window the agent can read the organization name. The output for this tenant is M365 Lab."
+    "ThangVu approves a two-hour read. Once Entra grants it, the report job starts automatically.",
+    "As ThangVu, open My Access → Approvals and approve the Digest request. Copy its ID. In Azure → Logic Apps → digest-on-grant → Runs history, open the grant event and its Start_Digest action. In the action outputs, copy properties.jobId. Open that job in aa-agent365-digest → Jobs. Open Output → Report, then open the saved text file in SharePoint.",
+    "Approval is my last click. Once the grant is delivered, the agent reads the organization and subscription SKUs. Open the report to see the default domain and how many enabled seats are assigned or still available for each user SKU."
   ],
   [
     "Withdraw access before expiry",
@@ -5524,7 +5524,7 @@ three/build/three.module.js:
       id: 'scene' + number, ch: 'digest', zone: 'gate', cam: SCENES[11].cam,
       cast: [{id: 'admin', at: [0, 1], face: [0, 2]}],
       title: row[0], tag: 'Autonomous Digest / ' + (index + 1) + ' of 4',
-      panel: '<p class="lead">' + esc(row[1]) + '</p><p>' + esc(row[2]) + '</p>',
+      panel: '<p class="lead">' + esc(row[1]) + '</p><p>' + esc(row[2]) + '</p>' + (number === 20 ? '<p><a href="https://valtexia.sharepoint.com/sites/Contoso-Agent365-Lab/Shared%20Documents/Digest%20Reports" target="_blank" rel="noopener">Open reports in SharePoint</a></p>' : ''),
       notes: '<h3>Presenter script</h3><p>' + esc(row[3]) + '</p>',
       b: [{say: 'admin', t: row[3]}]
     });

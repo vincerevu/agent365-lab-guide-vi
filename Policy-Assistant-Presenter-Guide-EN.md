@@ -222,13 +222,23 @@ Reference scene 21 · Decision
 
 ## Autonomous extension — the morning Digest
 
-Use the admin profile in the [Azure portal](https://portal.azure.com/), [Entra](https://entra.microsoft.com/) and [My Access](https://myaccess.microsoft.com/). The 08:00 job requests access when needed. After approval, start a new run during the two-hour grant window to produce the digest.
+Use the admin profile in the [Azure portal](https://portal.azure.com/), [Entra](https://entra.microsoft.com/) and [My Access](https://myaccess.microsoft.com/). The 08:00 job requests access when needed. After ThangVu approves, Entra grants the assignment and triggers the digest-on-grant Logic App. It starts a fresh Automation job. Open the resulting file in [SharePoint → Digest Reports](https://valtexia.sharepoint.com/sites/Contoso-Agent365-Lab/Shared%20Documents/Digest%20Reports).
 
 ### Scene 18 — The morning Digest starts
 
-Azure Automation starts Policy-Digest-Agent daily at 08:00 Vietnam time.
+| Demo step | Open | What to point out |
+|---|---|---|
+| 1. Schedule | Azure Automation → aa-agent365-digest → Schedules → Daily Organization Report | One run every day at 08:00 Vietnam time. Start the initial request job on demand if presenting outside that time. |
+| 2. Request | Entra → Identity Governance → Entitlement management → Access packages → Contoso-Agent-Graph-Read → Requests | Policy-Digest-Agent is both requestor and target. It requests the Microsoft Graph application permission Organization.Read.All for two hours. |
+| 3. Approve | My Access → Approvals, signed in as ThangVu | Review the identity, scope and duration. Approve once. |
+| 4. Follow the event | Azure → Logic Apps → digest-on-grant → Runs history → Start_Digest | Entra sends the assignment-granted event. The workflow uses the request ID in its ARM job resource path. The response contains the Automation job ID shown on the report. |
+| 5. Open the report | SharePoint → Contoso-Agent365-Lab → Documents → Digest Reports | Open the new Daily Organization Report text file. Show the default domain, verified domains, and enabled, assigned and available seats per user SKU. Site visitors can read the folder. |
 
-**Show** — Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily-0800-Vietnam. Open the first denied job in Jobs.
+**Two permissions are involved.** The agent receives its temporary Graph read through the access package. The Automation managed identity has a separate write grant on the report folder. The report lists aggregate license counts and includes the generating job ID for investigation.
+
+The Daily Organization Report schedule starts Policy-Digest-Agent at 08:00 Vietnam time. The report inventories verified domains and user-license capacity.
+
+**Show** — Open Azure portal → Automation Accounts → aa-agent365-digest → Runbooks → Policy-Digest-Agent. Under Schedules, show Daily Organization Report. Open the first denied job in Jobs.
 
 **Presenter script**
 
@@ -246,13 +256,13 @@ Contoso-Agent-Graph-Read grants Organization.Read.All after approval.
 
 ### Scene 20 — Approve and read the digest
 
-ThangVu approves the request. A fresh run reads the organization name.
+ThangVu approves a two-hour read. Once Entra grants it, the report job starts automatically.
 
-**Show** — For a live run, open My Access → Approvals as ThangVu, review the request and approve it. Wait for the assignment to show Delivered. In Azure Automation, start the runbook again and open Job → Output. For replay, use the recorded successful job.
+**Show** — As ThangVu, open My Access → Approvals and approve the Digest request. Copy its ID. In Azure → Logic Apps → digest-on-grant → Runs history, open the grant event and its Start_Digest action. In the action outputs, copy properties.jobId. Open that job in aa-agent365-digest → Jobs. Open Output → Report, then open the saved text file in SharePoint.
 
 **Presenter script**
 
-> The permission window starts when the assignment is delivered. During that window the agent can read the organization name. The output for this tenant is M365 Lab.
+> Approval is my last click. Once the grant is delivered, the agent reads the organization and subscription SKUs. Open the report to see the default domain and how many enabled seats are assigned or still available for each user SKU.
 
 ### Scene 21 — Withdraw access before expiry
 
@@ -273,6 +283,11 @@ The administrator can close the access window early.
 | Job starting 2e721434 | Automation → Jobs → Output | At 16:28:53 the organization read returned M365 Lab. |
 | Removal starting 97152c28 | Entra → Package → Requests | Fulfilled. Assignment expired early. |
 | Job starting 7b19c034 | Automation → Jobs → Exception | At 16:30:23 the fresh Graph read returned HTTP 403. |
+| Automatic continuation, request starting 4321ad9f | Logic Apps → digest-on-grant → Runs history | The assignment-granted event arrived at 16:51:37 UTC. Start_Digest created the Automation job. |
+| Automatic job starting ca01e081 | Automation → Jobs → Output | Completed at 16:52:29 UTC. Open the Report link. |
+| Saved report | SharePoint → Documents → Digest Reports | Daily Organization Report at 23:52:24 Vietnam time. The saved file matched the Graph-derived contents, including one verified domain and six user SKUs. |
+| Early withdrawal, job starting 77e946d3 | Entra removal starting 6079be47, then Automation → Jobs → Exception | At 16:55:39 UTC the fresh read returned HTTP 403. The set of files in Digest Reports was unchanged. |
+
 
 ## Investigation queries and tool-withdrawal evidence
 
