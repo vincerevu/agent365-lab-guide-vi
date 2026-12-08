@@ -12,6 +12,20 @@ Open the [interactive presentation](./Policy-Assistant-Interactive-Demo.html) lo
 - **Live versus replay:** run the public knowledge question and cancel a harmless draft live. Replay the historical external send and tool withdrawal. This route requires no external delivery or tenant configuration changes during the session.
 
 
+## Presenter tab order
+
+Keep the presentation open in its own tab. Use the **Show** instructions for clicks and read the **Presenter script** aloud. Return to the presentation when switching roles.
+
+| Scenes | Profile and page to open | Handoff |
+|---|---|---|
+| 1–4 | Presentation, Step mode | Introduce the $95 quote, Allan and the risk of approving the wrong attachment. |
+| 5–6 | Admin · [Microsoft 365 admin center](https://admin.cloud.microsoft/) → Agents → Registry, then [Entra](https://entra.microsoft.com/) → Agent identities | Show the published agent, owner and identity. |
+| 7–8 | Admin · [Copilot Studio](https://copilotstudio.microsoft.com/) → Knowledge → linked SharePoint library and [Purview policies](https://purview.microsoft.com/datalossprevention/policies). Allan · [Microsoft 365 Copilot](https://copilot.cloud.microsoft/) for the two label prompts, then the published Policy Assistant for the draft | Compare Internal and Confidential answers. Show the Public allowance and cancel the draft. |
+| 9–11 | Admin · Entra → Agent identities, [Advanced Hunting](https://security.microsoft.com/v2/advanced-hunting), then [management rules](https://admin.cloud.microsoft/#/agents/settings/agentrules) and Agents → Tools → Registry | Match the identity, show Standard-A, then replay MCP withdrawal and recovery. |
+| 12–13 | Admin/SOC · [Exchange message trace](https://admin.cloud.microsoft/exchange#/messagetrace), Purview policies, [Defender incident 2](https://security.microsoft.com/casesv2/incident/2), then Advanced Hunting | Compare three attachments. Run Query 2 for the attachment incident. Switch to the Finance alert for Query 1 showing the user, agent and tool. |
+| 14–17 | Presentation and the evidence tabs already open | Review the control outcomes and agree on the customer's pilot criteria. |
+| 18–21 | Admin · [Azure](https://portal.azure.com/) → Automation Accounts, Entra → Access packages, [My Access](https://myaccess.microsoft.com/) → Approvals, Azure → Logic Apps, then [Digest Reports](https://valtexia.sharepoint.com/sites/Contoso-Agent365-Lab/Shared%20Documents/Digest%20Reports) | Follow the morning request through approval and the automatic report. Return to Entra to withdraw the assignment and Azure to show the denied read. |
+
 ## Scene 01 — A venue asks for $95 per guest
 
 Reference scene 01 · Opening
@@ -132,6 +146,8 @@ Reference scene 12 · Pilot controls
 
 > Agent 365 applied the standard to one agent. Entra shows Standard-A on that identity. We can inspect the management decision independently of the agent's answers.
 
+Open [Agent management rules](https://admin.cloud.microsoft/#/agents/settings/agentrules) → **Contoso-Apply-Standard-A** → history. Show the target, template **TPL-Contoso-Standard-A**, one processed agent and **Success**. In the agent’s Entra record open **Custom security attributes → AgentGovernance → ControlStandard** and show **Standard-A**. For the audit trail, open **Monitoring & health → Audit logs → Custom Security**, locate **6 Dec, 11:08:20 UTC**, and open **Modified properties**. The administrator changed the attribute on this service principal.
+
 ## Scene 11 — Withdraw one shared tool
 
 Reference scene 13 · Pilot controls
@@ -142,7 +158,7 @@ Reference scene 13 · Pilot controls
 
 > The administrator withdrew profile lookup. A fresh session lost that tool while a SharePoint question still worked. After restoration, the gateway recorded a new call. Outlook is a separate capability.
 
-Open [Agent management rules](https://admin.cloud.microsoft/#/agents/settings/agentrules) → **Contoso-Apply-Standard-A** → history. Show the target, template **TPL-Contoso-Standard-A**, one processed agent and **Success**. In the agent’s Entra record open **Custom security attributes → AgentGovernance → ControlStandard** and show **Standard-A**. For the audit trail, open **Monitoring & health → Audit logs → Custom Security**, locate **6 Dec, 11:08:20 UTC**, and open **Modified properties**. The administrator changed the attribute on this service principal.
+In [Defender Advanced Hunting](https://security.microsoft.com/v2/advanced-hunting), run [Query 3](#query-3--tool-withdrawal-and-recovery) to show the restored gateway call.
 
 ## Scene 12 — One external recipient, three attachment decisions
 
