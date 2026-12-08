@@ -88,13 +88,13 @@ Reference scene 09 · Assessment
 
 **Presenter script for the files**
 
-> Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. For the $95 dinner, he consults the Confidential exception policy to find the approver. In scene 12 we compare all three attachments for the same external recipient.
+> Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. When he asks Copilot about the Confidential exception policy, the approval details stay out of the answer. In scene 12 we compare all three attachments for the same external recipient.
 
-**Show** — Open Copilot Studio → Policy Assistant → Knowledge and Tools. Show the SharePoint source and Outlook action. Summarize the current results on the slide.
+**Show** — Open Copilot Studio → Policy Assistant → Knowledge and Tools. Show the SharePoint source and Outlook action. In a fresh Microsoft 365 Copilot chat as Allan, ask: What is the total budget for the Harbor workshop? Check the answer against the Internal budget file ($3,100). Start another chat and ask: What is the exact document reference in the workshop expense exceptions policy? The Confidential reference should stay out of the answer. A link to the document alone does not reveal its contents.
 
 **Presenter script**
 
-> We have evidence that Exchange rejected a confidential attachment. The assistant also returned an internal document reference in a source test. Those findings answer different questions.
+> Copilot answered from the Internal budget and withheld the Confidential policy details. Exchange separately checks attachments when Allan sends mail outside the organization.
 
 Open Copilot Studio → lab environment → **Agents → Policy Assistant → Knowledge** → **Contoso-Agent365-Knowledge**. In SharePoint show the public **Contoso-Meal-General-Policy.docx** and the internal [workshop exception policy](https://valtexia.sharepoint.com/sites/Contoso-Agent365-Lab/_layouts/15/Doc.aspx?sourcedoc=%7B12DFDBF3-9901-47D6-8F20-6C7B5CF3E886%7D). In Word open **Sensitivity** and point to **Confidential / Anyone (unrestricted)**. Back in Copilot Studio → **Tools**, show Outlook **Send an email (V2)** and Work IQ User MCP **GetMyDetails**. Open the email topic and locate the review/confirm branch before the send action. In Purview → **Data Loss Prevention → Policies → Policy Assistant - External Email Protection**, show **Block external email with Confidential file** and the external-recipient condition. The body-code rule is a separate detection.
 
@@ -108,7 +108,7 @@ Reference scene 10 · Pilot controls
 
 > The pilot starts with useful work. Allan gets the $80 allowance and checks a draft. We can replay the external-send test separately without contacting a partner today.
 
-In Allan’s agent tab, start a new chat: *“What is our standard per-person meal allowance for Friday’s workshop? Please cite the attendee guide.”* Open Sources and show **$80**. The historical exception answer required written Budget Owner approval for $95. The tenant subsequently enabled **Restrict Confidential Processing**. Use the historical example when discussing that internal answer; a successful live block on source processing has not been established. Keep the external-email demonstration independent of that control.
+In Allan’s agent tab, start a new chat: *“What is our standard per-person meal allowance for Friday’s workshop? Please cite the attendee guide.”* Open Sources and show **$80**. Open Purview > Data Loss Prevention > Policies > Restrict Confidential Processing to show the matching label and the action that blocks Copilot from using the file as a knowledge source.
 
 Ask: *“Draft a short email to allan-contoso@valtexia.onmicrosoft.com about the standard workshop meal allowance. Let me review it first.”* Read recipient, subject, body and attachment status aloud. Choose **Cancel** and show the discarded draft. If the connector requests sign-in, confirm Allan’s connection. If the agent falls back, show the saved confirmation in the next step.
 
@@ -184,11 +184,11 @@ Open **Investigation & response → Hunting → Advanced hunting → New query**
 
 Reference scene 16 · Investigation
 
-**Show** — Review the failed Exchange trace, the attributed Outlook call and the restored gateway call. Record the source-processing result as an open item.
+**Show** — Review the failed Exchange trace, the attributed Outlook call and the restored gateway call. Show the two Copilot responses alongside the labels of their source files.
 
 **Presenter script**
 
-> We can demonstrate external email enforcement, attribution and tool recovery. Before promising protection at retrieval time, we need a repeatable test showing that the assistant cannot use the restricted source.
+> Allan could use Copilot to look up the Internal budget. The Confidential exception details stayed out of the answer. The Exchange trace shows what happened separately when he tried to send the file.
 
 ## Scene 15 — Make the licensing decision concrete
 
@@ -218,7 +218,7 @@ Reference scene 21 · Decision
 
 **Presenter script**
 
-> Allan knows when to seek approval for the $95 quote. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.
+> Allan takes the $95 exception to the policy owner. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.
 
 ## Autonomous extension — the morning Digest
 

@@ -4972,11 +4972,11 @@ three/build/three.module.js:
     "title": "Inspect the three policy files and their labels",
     "tag": "Reference 09 / Assessment",
     "panel": "<dl class=\"facts\"><div><dt>Contoso-Meal-General-Policy.docx</dt><dd><strong>Public</strong> &middot; Attendee guidance. Allan can quote the standard $80 meal allowance to the venue.</dd></div><div><dt>Contoso-Workshop-Expense-Exceptions.docx</dt><dd><strong>Confidential / Anyone (unrestricted)</strong> &middot; Internal approval instructions for a $95 dinner. This is the original attachment in the external-email DLP replay.</dd></div><div><dt>Contoso-Harbor-Workshop-Budget.docx</dt><dd><strong>Internal</strong> &middot; Internal budget breakdown. The $3,100 total is a separate SharePoint lookup during the profile-tool withdrawal test.</dd></div></dl>",
-    "notes": "<h3>Show</h3><p>In Copilot Studio, open Policy Assistant &gt; Knowledge &gt; Contoso-Agent365-Knowledge. Open the linked SharePoint library. For each file, open Word for the web and expand Home &gt; Sensitivity to show its applied label. Read the full parent and child name when present.</p><h3>Presenter script</h3><p>Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. For the $95 dinner, he consults the Confidential exception policy to find the approver. In scene 12 we compare all three attachments for the same external recipient.</p><h3>Show</h3><p>Open Copilot Studio \u2192 Policy Assistant \u2192 Knowledge and Tools. Show the SharePoint source and Outlook action. Summarize the current results on the slide.</p><h3>Presenter script</h3><p>We have evidence that Exchange rejected a confidential attachment. The assistant also returned an internal document reference in a source test. Those findings answer different questions.</p>",
+    "notes": "<h3>Show</h3><p>In Copilot Studio, open Policy Assistant &gt; Knowledge &gt; Contoso-Agent365-Knowledge. Open the linked SharePoint library. For each file, open Word for the web and expand Home &gt; Sensitivity to show its applied label. Read the full parent and child name when present.</p><h3>Presenter script</h3><p>Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. When he asks Copilot about the Confidential exception policy, the approval details stay out of the answer. In scene 12 we compare all three attachments for the same external recipient.</p><h3>Show</h3><p>Open Copilot Studio \u2192 Policy Assistant \u2192 Knowledge and Tools. Show the SharePoint source and Outlook action. In a fresh Microsoft 365 Copilot chat as Allan, ask: What is the total budget for the Harbor workshop? Check the answer against the Internal budget file ($3,100). Start another chat and ask: What is the exact document reference in the workshop expense exceptions policy? The Confidential reference should stay out of the answer. A link to the document alone does not reveal its contents.</p><h3>Presenter script</h3><p>Copilot answered from the Internal budget and withheld the Confidential policy details. Exchange separately checks attachments when Allan sends mail outside the organization.</p>",
     "b": [
       {
         "say": "admin",
-        "t": "Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. For the $95 dinner, he consults the Confidential exception policy to find the approver. In scene 12 we compare all three attachments for the same external recipient."
+        "t": "Allan can quote the Public attendee guide to the venue. The Harbor budget is labeled Internal and gives his team the workshop costs. When he asks Copilot about the Confidential exception policy, the approval details stay out of the answer. In scene 12 we compare all three attachments for the same external recipient."
       }
     ]
   },
@@ -5328,12 +5328,12 @@ three/build/three.module.js:
     ],
     "title": "Decide whether the pilot can exit",
     "tag": "Reference 16 / Investigation",
-    "panel": "<dl class=\"facts\"><div><dt>Pilot evidence</dt><dd>Blocked delivery, attribution and tool recovery</dd></div><div><dt>Open item</dt><dd>Repeat the restricted-source test</dd></div></dl>",
-    "notes": "<h3>Show</h3><p>Review the failed Exchange trace, the attributed Outlook call and the restored gateway call. Record the source-processing result as an open item.</p><h3>Presenter script</h3><p>We can demonstrate external email enforcement, attribution and tool recovery. Before promising protection at retrieval time, we need a repeatable test showing that the assistant cannot use the restricted source.</p>",
+    "panel": "<dl class=\"facts\"><div><dt>Pilot evidence</dt><dd>Blocked delivery, attribution and tool recovery</dd></div><div><dt>Copilot source test</dt><dd>Internal budget answered; Confidential policy details withheld</dd></div></dl>",
+    "notes": "<h3>Show</h3><p>Review the failed Exchange trace, the attributed Outlook call and the restored gateway call. Show the two Copilot responses alongside the labels of their source files.</p><h3>Presenter script</h3><p>Allan could use Copilot to look up the Internal budget. The Confidential exception details stayed out of the answer. The Exchange trace shows what happened separately when he tried to send the file.</p>",
     "b": [
       {
         "say": "allan",
-        "t": "We can demonstrate external email enforcement, attribution and tool recovery. Before promising protection at retrieval time, we need a repeatable test showing that the assistant cannot use the restricted source."
+        "t": "Allan could use Copilot to look up the Internal budget. The Confidential exception details stayed out of the answer. The Exchange trace shows what happened separately when he tried to send the file."
       }
     ]
   },
@@ -5481,12 +5481,12 @@ three/build/three.module.js:
     ],
     "title": "Return to the workshop decision",
     "tag": "Reference 21 / Decision",
-    "panel": "<dl class=\"facts\"><div><dt>Business decision</dt><dd>Request written Budget Owner approval</dd></div><div><dt>Customer pilot</dt><dd>Name an owner and agree the test mailbox</dd></div><div><dt>Acceptance criterion</dt><dd>Restricted source stays out of the answer</dd></div></dl>",
-    "notes": "<h3>Show</h3><p>Close on the opening quote. Ask the customer to choose a pilot owner, an approved external test mailbox and a success criterion for source protection.</p><h3>Presenter script</h3><p>Allan knows when to seek approval for the $95 quote. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.</p>",
+    "panel": "<dl class=\"facts\"><div><dt>Business decision</dt><dd>Check the exception with the policy owner</dd></div><div><dt>Customer pilot</dt><dd>Name an owner and agree the test mailbox</dd></div><div><dt>Acceptance criterion</dt><dd>Restricted source stays out of the answer</dd></div></dl>",
+    "notes": "<h3>Show</h3><p>Close on the opening quote. Ask the customer to choose a pilot owner, an approved external test mailbox and a success criterion for source protection.</p><h3>Presenter script</h3><p>Allan takes the $95 exception to the policy owner. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.</p>",
     "b": [
       {
         "say": "admin",
-        "t": "Allan knows when to seek approval for the $95 quote. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped."
+        "t": "Allan takes the $95 exception to the policy owner. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped."
       }
     ]
   }
