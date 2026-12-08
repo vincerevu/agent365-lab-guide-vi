@@ -68,6 +68,8 @@ Reference scene 04 · Opening
 
 ## Scene 05 — Find Policy Assistant in the registry
 
+**Screenshot to capture** — Capture the selected Policy Assistant registry entry. Keep the display name, publisher and owner visible.
+
 Reference scene 06 · Assessment
 
 **Show** — Open Microsoft 365 admin center → Agents → All agents / Registry. Search for Policy Assistant. Select the published Copilot Studio entry.
@@ -89,6 +91,8 @@ Reference scene 07 · Assessment
 > The owner can explain why this agent has an Outlook tool. Allan is the person using it today. We will look for Allan separately in the activity trail.
 
 ## Scene 07 — Inspect the three policy files and their labels
+
+**Screenshot to capture** — Capture Word's Sensitivity menu for each of the three files, with the filename in view. Add two Copilot responses side by side: the Internal budget answer with its source, and the Confidential reference question with the reference withheld. Crop other chats.
 
 Reference scene 09 · Assessment
 
@@ -114,6 +118,8 @@ Open Copilot Studio → lab environment → **Agents → Policy Assistant → Kn
 
 ## Scene 08 — Scope a pilot that Allan can repeat
 
+**Screenshot to capture** — Capture the draft review card before selecting Cancel. Include the recipient, subject and review controls.
+
 Reference scene 10 · Pilot controls
 
 **Show** — Open the published assistant as Allan. Ask “What is our standard per-person workshop meal allowance? Please cite the attendee guide.” Then ask “Draft an email to me with the standard allowance. Let me review it first.” Inspect the recipient and select Cancel.
@@ -128,6 +134,8 @@ Ask: *“Draft a short email to allan-contoso@valtexia.onmicrosoft.com about the
 
 ## Scene 09 — Follow the agent identity into activity
 
+**Screenshot to capture** — Capture the Entra identity record and highlight the agent ID that appears in the hunting result.
+
 Reference scene 11 · Pilot controls
 
 **Show** — Open Entra → Agent identities → Policy Assistant. Copy the agent ID. In Defender Advanced Hunting, open Query 1 below and compare the recorded AgentId with the Entra entry.
@@ -137,6 +145,8 @@ Reference scene 11 · Pilot controls
 > A display name can change. This ID gives the analyst a way to connect activity to the exact agent the administrator found.
 
 ## Scene 10 — Apply the management standard
+
+**Screenshot to capture** — Capture the successful management-rule history entry and the matching ControlStandard value on the Entra identity.
 
 Reference scene 12 · Pilot controls
 
@@ -150,6 +160,8 @@ Open [Agent management rules](https://admin.cloud.microsoft/#/agents/settings/ag
 
 ## Scene 11 — Withdraw one shared tool
 
+**Screenshot to capture** — Capture the tool scope and name in the MCP registry. Pair the empty tool list during withdrawal with the recovered gateway event from Query 3. Show the timestamps.
+
 Reference scene 13 · Pilot controls
 
 **Show** — Open Microsoft 365 admin center → Agents → Tools → Registry → Work IQ User MCP Server → Tools → GetMyDetails. Replay the withdrawal and restoration using the evidence below.
@@ -161,6 +173,8 @@ Reference scene 13 · Pilot controls
 In [Defender Advanced Hunting](https://security.microsoft.com/v2/advanced-hunting), run [Query 3](#query-3--tool-withdrawal-and-recovery) to show the restored gateway call.
 
 ## Scene 12 — One external recipient, three attachment decisions
+
+**Screenshot to capture** — Capture the Delivered Public trace, the Internal attachment rule with its block action, and the Failed Confidential trace with 550 5.7.171. Caption the Internal image as policy configuration.
 
 Reference scene 14 · Pilot controls
 
@@ -183,6 +197,8 @@ Reference scene 14 · Pilot controls
 In Allan’s profile open the [historical confirmation](https://copilot.cloud.microsoft/chat/agent/T_2e9a49db-9ef7-f5e3-33f1-59734c1c56db.6c6ab71d-0f6e-437d-b1a1-153374d84772/conversation/eddcbebd-31bd-43bf-bff5-623f66be8f59). Show the original DOCX and the clean body *“Please review the attached workshop policy.”* Allan confirmed once. In Exchange → **Mail flow → Message trace**, filter **6 Dec**, sender Allan, recipient **vndt181204@gmail.com**, subject **Workshop exception policy recheck 06 Dec**. Open the original message. Show **Failed**, **550 5.7.171**, **16:09:21 UTC**. If the trace is slow, open the matching rejection in Allan’s Inbox. Say: “Allan approved submission. Exchange refused delivery to the external mailbox.”
 
 ## Scene 13 — Investigate from the alert
+
+**Screenshot to capture** — Capture the attachment alert with its subject and UTC time, then the Query 2 timeline. Use a separate image for the Finance investigation: highlight User, Agent and Tool in the Query 1 result.
 
 Reference scene 15 · Investigation
 
@@ -234,13 +250,15 @@ Reference scene 21 · Decision
 
 **Presenter script**
 
-> Allan takes the $95 exception to the policy owner. The partner can receive approved guidance, and the internal attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.
+> Allan takes the $95 exception to the policy owner. The partner can receive approved guidance, and the Confidential attachment was blocked in our test. We can show who acted, what the agent called and where delivery stopped.
 
 ## Autonomous extension — the morning Digest
 
 Use the admin profile in the [Azure portal](https://portal.azure.com/), [Entra](https://entra.microsoft.com/) and [My Access](https://myaccess.microsoft.com/). The 08:00 job requests access when needed. After ThangVu approves, Entra grants the assignment and triggers the digest-on-grant Logic App. It starts a fresh Automation job. Open the resulting file in [SharePoint → Digest Reports](https://valtexia.sharepoint.com/sites/Contoso-Agent365-Lab/Shared%20Documents/Digest%20Reports).
 
 ### Scene 18 — The morning Digest starts
+
+**Screenshot to capture** — Capture Daily Organization Report under Automation schedules. Show the recurrence, 08:00 start and time zone.
 
 | Demo step | Open | What to point out |
 |---|---|---|
@@ -262,6 +280,8 @@ The Daily Organization Report schedule starts Policy-Digest-Agent at 08:00 Vietn
 
 ### Scene 19 — The agent requests two hours
 
+**Screenshot to capture** — Capture the package request with the agent identity, package name, approval status and requested duration.
+
 Contoso-Agent-Graph-Read grants Organization.Read.All after approval.
 
 **Show** — Open Entra → Identity Governance → Entitlement management → Access packages → Contoso-Agent-Graph-Read → Requests. Show the requestor, target and two-hour duration. Compare the two request jobs in Azure.
@@ -272,6 +292,8 @@ Contoso-Agent-Graph-Read grants Organization.Read.All after approval.
 
 ### Scene 20 — Approve and read the digest
 
+**Screenshot to capture** — Capture the approval, the successful Start_Digest action and the resulting SharePoint report. Highlight the common job ID in the action output and report.
+
 ThangVu approves a two-hour read. Once Entra grants it, the report job starts automatically.
 
 **Show** — As ThangVu, open My Access → Approvals and approve the Digest request. Copy its ID. In Azure → Logic Apps → digest-on-grant → Runs history, open the grant event and its Start_Digest action. In the action outputs, copy properties.jobId. Open that job in aa-agent365-digest → Jobs. Open Output → Report, then open the saved text file in SharePoint.
@@ -281,6 +303,8 @@ ThangVu approves a two-hour read. Once Entra grants it, the report job starts au
 > Approval is my last click. Once the grant is delivered, the agent reads the organization and subscription SKUs. Open the report to see the default domain and how many enabled seats are assigned or still available for each user SKU.
 
 ### Scene 21 — Withdraw access before expiry
+
+**Screenshot to capture** — Capture the fulfilled removal and the later VerifyReadOnly job showing HTTP 403. Keep both timestamps visible.
 
 The administrator can close the access window early.
 
